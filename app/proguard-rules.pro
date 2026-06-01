@@ -1,0 +1,3 @@
+-keep class com.hermes.app.** { *; }
+-keepattributes *Annotation*
+-keepattributes InnerClasses

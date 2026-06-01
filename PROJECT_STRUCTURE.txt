@@ -1,0 +1,61 @@
+HermesAndroid Project Structure
+================================
+
+Configuration Files:
+- settings.gradle.kts        - Project settings and repository configuration
+- build.gradle.kts           - Root build configuration
+- app/build.gradle.kts      - App module build configuration
+- gradle.properties          - Gradle properties
+- local.properties           - Local SDK path configuration
+- .gitignore                 - Git ignore rules
+
+Gradle Wrapper:
+- gradlew                    - Unix/Linux/MacOS wrapper script
+- gradlew.bat                - Windows wrapper script
+- gradle/wrapper/gradle-wrapper.jar     - Wrapper JAR
+- gradle/wrapper/gradle-wrapper.properties - Wrapper properties
+
+App Module:
+- app/src/main/
+  - AndroidManifest.xml      - App manifest
+  - res/
+    - values/
+      - strings.xml          - String resources
+      - themes.xml           - App themes
+      - colors.xml           - Color resources
+    - xml/
+      - backup_rules.xml     - Backup rules
+      - data_extraction_rules.xml - Data extraction rules
+    - mipmap-*/              - Launcher icons (adaptive)
+    - layout/                - Layout files (empty, ready for Compose)
+  - proguard-rules.pro       - ProGuard configuration
+
+Dependencies:
+- Kotlin 1.8.20
+- Android Gradle Plugin 8.1.0
+- Compose BOM 2023.06.01
+- Hilt 2.46
+- Room 2.5.0
+- Navigation Compose 2.6.0
+- OkHttp 4.11.0
+- Work Manager 2.8.1
+- DataStore 1.0.0
+- Coroutines 1.7.1
+
+Build Configuration:
+- compileSdk: 34
+- minSdk: 29 (Android 10+)
+- targetSdk: 34
+- Java: 17
+- JVM Target: 17
+
+Next Steps:
+1. Create Application class (HermesApplication.kt)
+2. Create MainActivity and navigation setup
+3. Create theme with Material 3
+4. Create data layer (Room, DataStore, Repository)
+5. Create ViewModels
+6. Create UI screens with Compose
+7. Create Foreground Service
+8. Add proper launcher icons
+9. Build and test APK
