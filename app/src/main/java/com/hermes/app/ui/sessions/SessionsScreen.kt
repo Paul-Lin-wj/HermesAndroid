@@ -1,15 +1,21 @@
 package com.hermes.app.ui.sessions
 
+import android.webkit.WebView
+import android.webkit.WebViewClient
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.viewinterop.AndroidView
+import androidx.lifecycle.viewmodel.compose.viewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SessionsScreen(
-    viewModel: SessionsViewModel = hiltViewModel()
+    viewModel: SessionsViewModel = viewModel()
 ) {
     val dashboardUrl by viewModel.dashboardUrl.collectAsState()
 
@@ -17,13 +23,30 @@ fun SessionsScreen(
         topBar = {
             TopAppBar(
                 title = { Text("会话管理") },
-                colors = TopAppBarDefaults.topAppBarColors(
+                colors = TopAppBarDefaults.centerAlignedTopAppBarColors(
                     containerColor = MaterialTheme.colorScheme.primaryContainer,
                     titleContentColor = MaterialTheme.colorScheme.onPrimaryContainer
                 )
             )
         }
-    ) {
-        Text("Sessions Screen - URL: $dashboardUrl\n将在此处加载 WebView")
+    ) { padding ->
+        AndroidView(
+            factory = { context ->
+                WebView(context).apply {
+                    webViewClient = WebViewClient()
+                    settings.javaScriptEnabled = true
+                    settings.domStorageEnabled = true
+                    loadUrl(dashboardUrl)
+                }
+            },
+            update = { webView ->
+                if (webView.url != dashboardUrl) {
+                    webView.loadUrl(dashboardUrl)
+                }
+            },
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(padding)
+        )
     }
 }

@@ -1,12 +1,12 @@
 package com.hermes.app
 
 import android.app.Application
-import dagger.hilt.android.HiltAndroidApp
+import com.hermes.app.data.local.preferences.PortPreferences
 
-@HiltAndroidApp
 class HermesApplication : Application() {
-    
+
     override fun onCreate() {
         super.onCreate()
+        PortPreferences.initialize(this)
     }
 }

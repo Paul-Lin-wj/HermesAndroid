@@ -9,7 +9,9 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
+import com.hermes.app.ui.navigation.NavItem
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -20,7 +22,7 @@ fun SettingsScreen(
         topBar = {
             TopAppBar(
                 title = { Text("设置") },
-                colors = TopAppBarDefaults.topAppBarColors(
+                colors = TopAppBarDefaults.centerAlignedTopAppBarColors(
                     containerColor = MaterialTheme.colorScheme.primary,
                     titleContentColor = MaterialTheme.colorScheme.onPrimary
                 )
@@ -33,7 +35,7 @@ fun SettingsScreen(
         ) {
             item {
                 Card(
-                    onClick = { navController.navigate("port_config") },
+                    onClick = { navController.navigate(NavItem.PortConfig.route) },
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     Row(
